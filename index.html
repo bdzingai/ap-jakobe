@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="JT Season">
+<meta name="theme-color" content="#f7f4ee">
+<title>Athletepreneur - Ja'Kobe Tharp</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream:        #f7f4ee;
+    --cream2:       #eeebe4;
+    --cream3:       #e5e1d8;
+    --navy:         #23345D;
+    --navy-mid:     #2d4175;
+    --navy-light:   rgba(35,52,93,0.07);
+    --navy-light2:  rgba(35,52,93,0.12);
+    --navy-border:  rgba(35,52,93,0.14);
+    --navy-border2: rgba(35,52,93,0.22);
+    --gold:         #c4a44f;
+    --gold-mid:     #b8953f;
+    --gold-dark:    #9a7c32;
+    --gold-light:   rgba(196,164,79,0.12);
+    --gold-border:  rgba(196,164,79,0.35);
+    --white:        #ffffff;
+    --text:         #1c1c1c;
+    --text-mid:     #3a3530;
+    --text-muted:   #7a7268;
+    --text-dim:     #b0a898;
+    --green:        #2a6e4a;
+    --green-light:  rgba(42,110,74,0.09);
+    --green-border: rgba(42,110,74,0.22);
+    --blue:         #2a5090;
+    --blue-light:   rgba(42,80,144,0.08);
+    --blue-border:  rgba(42,80,144,0.2);
+    --safe-top:     env(safe-area-inset-top, 0px);
+    --safe-bottom:  env(safe-area-inset-bottom, 0px);
+    --r:            14px;
+    --r-sm:         10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    overscroll-behavior: none;
+  }
+
+  #app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: -webkit-fill-available;
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    flex-shrink: 0;
+    background: var(--white);
+    padding: calc(var(--safe-top) + 16px) 20px 0;
+    border-bottom: 1px solid var(--navy-border);
+    z-index: 20;
+    box-shadow: 0 2px 10px rgba(35,52,93,0.05);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .ap-logo { height: 24px; width: auto; }
+
+  .athlete-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy-light);
+    border: 1px solid var(--navy-border2);
+    border-radius: 20px;
+    padding: 5px 12px 5px 5px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .athlete-chip:active { background: var(--navy-light2); }
+
+  .avatar {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800;
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  .athlete-name {
+    font-size: 12px; font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.2px;
+  }
+
+  .season-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--gold-mid);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .season-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 27px; font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap { margin-bottom: 14px; }
+
+  .progress-track {
+    height: 4px;
+    background: var(--cream2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .prog-label {
+    font-size: 9px; font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .prog-label.now { color: var(--gold-mid); }
+
+  /* ── TABS ── */
+  .tabs-wrap {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 14px;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 6px 13px;
+    border-radius: 12px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    border: 1px solid var(--navy-border);
+    color: var(--text-muted);
+    background: transparent;
+    transition: all 0.15s;
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+  }
+  .tab:active { transform: scale(0.97); }
+  .tab.active {
+    background: var(--navy);
+    color: var(--gold);
+    border-color: var(--navy);
+    font-weight: 800;
+  }
+
+  /* ── SCROLL AREA ── */
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 20px 16px calc(var(--safe-bottom) + 80px);
+    background: var(--cream);
+  }
+  .scroll-area::-webkit-scrollbar { display: none; }
+
+  /* ── PHASE BLOCK ── */
+  .phase-block { margin-bottom: 28px; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .phase-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 800;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .phase-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .phase-divider {
+    flex: 1; height: 1px;
+    background: var(--navy-border);
+  }
+
+
+  /* ── STATS STRIP ── */
+  .stats-strip { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-bottom: 16px; }
+  .stat-tile { background: var(--white); border: 1px solid var(--navy-border); border-radius: var(--r-sm); padding: 10px 8px; text-align: center; box-shadow: 0 1px 3px rgba(35,52,93,0.04); }
+  .stat-tile-val { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .stat-tile-val.gold { color: var(--gold-mid); }
+  .stat-tile-label { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 700; color: var(--text-dim); letter-spacing: 0.8px; text-transform: uppercase; line-height: 1.2; }
+  .next-strip { background: var(--navy); border-radius: var(--r-sm); padding: 12px 14px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .next-label { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 700; color: rgba(196,164,79,0.65); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+  .next-title { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 800; color: var(--white); text-transform: uppercase; line-height: 1.2; }
+  .next-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+  .next-count { font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 800; color: var(--gold); line-height: 1; text-align: center; }
+  .next-days-lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.8px; text-align: center; }
+  /* ── EVENT CARDS ── */
+  .event-card {
+    background: var(--white);
+    border: 1px solid var(--navy-border);
+    border-radius: var(--r);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(35,52,93,0.05);
+  }
+  .event-card:active { transform: scale(0.985); box-shadow: none; background: var(--cream); }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 12px; bottom: 12px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .event-card.type-compete::before      { background: var(--green); }
+  .event-card.type-training::before     { background: var(--navy); }
+  .event-card.type-championship::before { background: var(--gold); }
+  .event-card.type-flight::before       { background: var(--blue); }
+  .event-card.type-milestone::before    { background: var(--gold-mid); opacity: 0.5; }
+
+  .event-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .event-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--gold-mid);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .event-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .event-badge {
+    flex-shrink: 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px; font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-top: 2px;
+  }
+
+  .badge-compete      { background: var(--green-light);  color: var(--green);    border: 1px solid var(--green-border); }
+  .badge-training     { background: var(--navy-light);   color: var(--navy);     border: 1px solid var(--navy-border2); }
+  .badge-championship { background: var(--gold-light);   color: var(--gold-dark); border: 1px solid var(--gold-border); }
+  .badge-flight       { background: var(--blue-light);   color: var(--blue);     border: 1px solid var(--blue-border); }
+  .badge-milestone    { background: var(--cream2);       color: var(--text-muted); border: 1px solid var(--navy-border); }
+
+  .event-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-top: 5px;
+  }
+
+  /* ── PILLS ── */
+  .detail-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--navy-border);
+  }
+
+  .detail-pill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--navy-border);
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 11px;
+    color: var(--text-mid);
+    font-weight: 500;
+  }
+
+  /* ── MILESTONE ── */
+  .milestone-card {
+    background: var(--white);
+    border: 1px solid var(--gold-border);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--r);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 1px 3px rgba(196,164,79,0.08);
+  }
+  .milestone-card:active { transform: scale(0.985); background: var(--cream); }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--white);
+    border-top: 1px solid var(--navy-border);
+    padding: 10px 0 calc(var(--safe-bottom) + 10px);
+    display: flex;
+    justify-content: space-around;
+    z-index: 20;
+    box-shadow: 0 -2px 12px rgba(35,52,93,0.06);
+  }
+
+  .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 18px;
+    cursor: pointer;
+    opacity: 0.28;
+    transition: opacity 0.15s;
+    background: none;
+    border: none;
+    color: var(--navy);
+  }
+  .nav-btn.active { opacity: 1; }
+
+  .nav-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .nav-btn.active .nav-label { color: var(--gold-mid); }
+
+  /* ── DETAIL SHEET ── */
+  .sheet-overlay {
+    position: fixed; inset: 0;
+    background: rgba(35,52,93,0.3);
+    z-index: 100;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .sheet-overlay.open { opacity: 1; pointer-events: all; }
+
+  .sheet {
+    position: fixed;
+    bottom: 0; left: 50%; transform: translateX(-50%) translateY(100%);
+    width: 100%; max-width: 480px;
+    background: var(--white);
+    border-radius: 20px 20px 0 0;
+    border-top: 1px solid var(--navy-border);
+    z-index: 101;
+    padding: 0 0 calc(var(--safe-bottom) + 24px);
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 -4px 24px rgba(35,52,93,0.1);
+  }
+  .sheet.open { transform: translateX(-50%) translateY(0); }
+
+  .sheet-handle {
+    width: 36px; height: 4px;
+    background: var(--navy-border);
+    border-radius: 2px;
+    margin: 12px auto 20px;
+  }
+
+  .sheet-content { padding: 0 20px; }
+
+  .sheet-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700;
+    color: var(--gold-mid);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .sheet-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px; font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .sheet-desc {
+    font-size: 14px; line-height: 1.6;
+    color: var(--text-mid);
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--navy-border);
+    padding-bottom: 16px;
+  }
+
+  .sheet-section { margin-bottom: 16px; }
+
+  .sheet-section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .sheet-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--cream);
+    border: 1px solid var(--navy-border);
+    border-radius: var(--r-sm);
+    margin-bottom: 6px;
+  }
+
+  .sheet-info-label {
+    font-size: 11px; font-weight: 600;
+    color: var(--text-muted);
+    min-width: 80px;
+    padding-top: 1px;
+  }
+
+  .sheet-info-value {
+    font-size: 13px; font-weight: 500;
+    color: var(--text);
+    flex: 1; line-height: 1.45;
+  }
+
+  /* ── TRAVEL CARDS ── */
+  .travel-card {
+    background: var(--cream);
+    border: 1px solid var(--navy-border);
+    border-radius: var(--r-sm);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+
+  .travel-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .travel-card-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px; font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .travel-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px; font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .travel-badge-flight { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-border); }
+  .travel-badge-hotel  { background: var(--gold-light); color: var(--gold-dark); border: 1px solid var(--gold-border); }
+
+  .travel-main {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .travel-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 6px;
+  }
+
+  .travel-detail-cell {
+    background: var(--white);
+    border: 1px solid var(--navy-border);
+    border-radius: 7px;
+    padding: 7px 9px;
+  }
+
+  .travel-detail-cell-label {
+    font-size: 9px; font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .travel-detail-cell-val {
+    font-size: 12px; font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .travel-detail-cell-val.accent { color: var(--navy); font-weight: 700; }
+
+  .travel-confirm {
+    margin-top: 8px;
+    padding: 7px 10px;
+    background: rgba(196,164,79,0.08);
+    border: 1px solid var(--gold-border);
+    border-radius: 7px;
+    font-size: 11px;
+    color: var(--gold-dark);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .travel-confirm-label {
+    font-size: 9px; font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-right: 2px;
+  }
+
+  .coach-note {
+    background: #fffbf0;
+    border: 1px solid rgba(196,164,79,0.3);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #5a4a20;
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+
+  .coach-note-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px; font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-mid);
+    margin-bottom: 5px;
+  }
+
+  /* ── CALENDAR ── */
+  #calendar-screen {
+    flex: 1; overflow-y: auto;
+    padding: 16px 16px calc(var(--safe-bottom) + 80px);
+    display: none; background: var(--cream);
+    scrollbar-width: none;
+  }
+  #calendar-screen::-webkit-scrollbar { display: none; }
+
+  .month-block { margin-bottom: 24px; }
+
+  .month-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--navy-border);
+  }
+
+  .cal-event {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(35,52,93,0.06);
+    cursor: pointer; transition: opacity 0.1s;
+  }
+  .cal-event:active { opacity: 0.6; }
+
+  .cal-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    margin-top: 5px; flex-shrink: 0;
+  }
+  .cal-dot.compete      { background: var(--green); }
+  .cal-dot.championship { background: var(--gold); }
+  .cal-dot.training     { background: var(--navy); }
+  .cal-dot.flight       { background: var(--blue); }
+  .cal-dot.milestone    { background: var(--gold-mid); opacity: 0.5; }
+
+  .cal-date-col {
+    min-width: 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--gold-mid);
+  }
+
+  .cal-event-title { font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .cal-event-sub   { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── SETTINGS ── */
+  #settings-screen {
+    flex: 1; overflow-y: auto;
+    padding: 20px 16px calc(var(--safe-bottom) + 80px);
+    display: none; background: var(--cream);
+    scrollbar-width: none;
+  }
+  #settings-screen::-webkit-scrollbar { display: none; }
+
+  .settings-section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-dim); margin: 0 4px 8px;
+  }
+
+  .settings-card {
+    background: var(--white);
+    border: 1px solid var(--navy-border);
+    border-radius: var(--r);
+    overflow: hidden; margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(35,52,93,0.04);
+  }
+
+  .settings-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(35,52,93,0.06); gap: 12px;
+  }
+  .settings-row:last-child { border-bottom: none; }
+
+  .settings-row-label { font-size: 14px; font-weight: 500; color: var(--text); }
+  .settings-row-sub   { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .settings-row-value {
+    font-size: 12px; color: var(--navy); font-weight: 500;
+    text-align: right; max-width: 160px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  /* ── SETUP ── */
+  #setup-screen {
+    flex: 1; overflow-y: auto;
+    padding: 24px 16px calc(var(--safe-bottom) + 20px);
+    display: none; background: var(--cream);
+  }
+
+  .setup-card {
+    background: var(--white);
+    border: 1px solid var(--navy-border);
+    border-radius: var(--r);
+    padding: 18px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(35,52,93,0.04);
+  }
+
+  .setup-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 800;
+    color: var(--navy); text-transform: uppercase; margin-bottom: 6px;
+  }
+
+  .setup-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin-bottom: 16px; }
+
+  .setup-step { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+
+  .step-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--navy); color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  .step-text { font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+
+  .url-input-wrap { display: flex; gap: 8px; margin-top: 14px; }
+
+  .url-input {
+    flex: 1; background: var(--cream);
+    border: 1px solid var(--navy-border);
+    border-radius: var(--r-sm);
+    padding: 10px 12px; font-size: 12px;
+    color: var(--text); font-family: 'Barlow', sans-serif; outline: none;
+  }
+  .url-input:focus { border-color: var(--navy); }
+  .url-input::placeholder { color: var(--text-dim); }
+
+  .btn-primary {
+    background: var(--navy); color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 800;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    border: none; border-radius: var(--r-sm);
+    padding: 10px 16px; cursor: pointer; flex-shrink: 0;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:active { opacity: 0.85; }
+
+  .btn-secondary {
+    width: 100%; background: transparent;
+    border: 1px solid var(--navy-border);
+    color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    border-radius: var(--r-sm);
+    padding: 11px; cursor: pointer; margin-top: 10px;
+    transition: background 0.15s;
+  }
+  .btn-secondary:active { background: var(--navy-light); }
+
+  .schema-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+  .schema-table th {
+    text-align: left; padding: 6px 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--text-dim);
+    border-bottom: 1px solid var(--navy-border);
+  }
+  .schema-table td {
+    padding: 6px 8px; color: var(--text-muted);
+    border-bottom: 1px solid rgba(35,52,93,0.05);
+    vertical-align: top; line-height: 1.4;
+  }
+  .schema-table td:first-child {
+    color: var(--navy); font-family: 'Courier New', monospace;
+    font-size: 10px; white-space: nowrap;
+  }
+
+  /* ── LOADING / EMPTY / ERROR ── */
+  .loading-wrap {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 60px 24px; gap: 14px;
+  }
+
+  .spinner {
+    width: 30px; height: 30px;
+    border: 2px solid var(--navy-border);
+    border-top-color: var(--navy);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  .empty-wrap { padding: 40px 24px; text-align: center; }
+  .empty-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--text-dim); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .empty-sub { font-size: 13px; color: var(--text-dim); }
+
+  .error-banner {
+    background: rgba(160,40,40,0.07);
+    border: 1px solid rgba(160,40,40,0.2);
+    border-radius: var(--r-sm);
+    padding: 12px 14px; margin: 0 16px 12px;
+    font-size: 12px; color: #903030; line-height: 1.5; display: none;
+  }
+
+  .install-banner {
+    margin: 0 16px 12px;
+    background: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--r-sm);
+    padding: 11px 14px; display: none;
+    align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .install-text { font-size: 12px; line-height: 1.4; color: var(--text-mid); }
+  .install-text strong { color: var(--navy); font-weight: 600; }
+  .install-btn {
+    background: var(--navy); color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+    border: none; border-radius: 8px; padding: 7px 12px; cursor: pointer; flex-shrink: 0;
+  }
+  .close-banner {
+    background: none; border: none; color: var(--text-muted);
+    font-size: 16px; cursor: pointer; padding: 0 4px; flex-shrink: 0;
+  }
+</style>
+</head>
+
+<body>
+<div id="app">
+
+  <div class="header" id="main-header">
+    <div class="header-top">
+      <svg class="ap-logo" viewBox="0 0 520 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 210 L100 10 L130 10 L40 210 Z" fill="#23345D"/>
+        <path d="M120 210 L210 10 L270 10 L180 210 Z" fill="#23345D"/>
+        <path d="M245 10 L320 10 L345 110 L320 210 L245 210 L270 110 Z" fill="#23345D"/>
+      </svg>
+      <div class="athlete-chip">
+        <div class="avatar" id="athlete-avatar">JT</div>
+        <span class="athlete-name" id="athlete-name-display">Ja'Kobe Tharp</span>
+      </div>
+    </div>
+    <div class="season-eyebrow" id="season-eyebrow">Pro Season Debut</div>
+    <div class="season-title" id="season-title">2026 Season Roadmap</div>
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="progress-labels">
+        <span class="prog-label now">Now</span>
+        <span class="prog-label">Mid-Season</span>
+        <span class="prog-label">Championships</span>
+      </div>
+    </div>
+    <div class="tabs-wrap" id="filter-tabs">
+      <div class="tab active" data-filter="all">All</div>
+      <div class="tab" data-filter="compete">Compete</div>
+      <div class="tab" data-filter="flight">Travel</div>
+      <div class="tab" data-filter="training">Training</div>
+      <div class="tab" data-filter="championship">Championship</div>
+    </div>
+  </div>
+
+  <div class="install-banner" id="install-banner">
+    <div class="install-text"><strong>Add to Home Screen</strong><br>Save for quick access</div>
+    <button class="install-btn" id="install-btn">Install</button>
+    <button class="close-banner" id="close-install">✕</button>
+  </div>
+
+  <div class="error-banner" id="error-banner"></div>
+
+  <div class="scroll-area" id="timeline-screen" style="display:flex;flex-direction:column;">
+    <div class="loading-wrap" id="loading-state">
+      <div class="spinner"></div>
+      <div class="loading-text">Loading season data…</div>
+    </div>
+    <div id="timeline-content"></div>
+  </div>
+
+  <div id="calendar-screen"></div>
+
+  <div id="settings-screen">
+    <p class="settings-section-title">Data Source</p>
+    <div class="settings-card">
+      <div class="settings-row" style="cursor:pointer" onclick="showSetup()">
+        <div><div class="settings-row-label">Google Sheet URL</div><div class="settings-row-sub">Tap to change</div></div>
+        <div class="settings-row-value" id="settings-sheet-url">Not connected</div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-label">Last refreshed</div>
+        <div class="settings-row-value" id="settings-last-refresh">—</div>
+      </div>
+      <div class="settings-row" style="cursor:pointer" onclick="refreshData()">
+        <div class="settings-row-label" style="color:var(--navy);font-weight:600;">Refresh now</div>
+      </div>
+    </div>
+    <p class="settings-section-title">Athlete</p>
+    <div class="settings-card">
+      <div class="settings-row">
+        <div class="settings-row-label">Name</div>
+        <div class="settings-row-value" id="settings-athlete-name">Ja'Kobe Tharp</div>
+      </div>
+    </div>
+    <p class="settings-section-title">About</p>
+    <div class="settings-card">
+      <div class="settings-row"><div class="settings-row-label">Powered by</div><div class="settings-row-value">Athletepreneur</div></div>
+      <div class="settings-row"><div class="settings-row-label">Version</div><div class="settings-row-value">4.0.0</div></div>
+    </div>
+  </div>
+
+  <div id="setup-screen">
+    <div class="setup-card">
+      <div class="setup-title">Connect Google Sheets</div>
+      <div class="setup-desc">Your season data lives in a Google Sheet. Updates appear here automatically.</div>
+      <div class="setup-step"><div class="step-num">1</div><div class="step-text">Open your Google Sheet → <strong style="color:var(--navy)">File → Share → Publish to web</strong></div></div>
+      <div class="setup-step"><div class="step-num">2</div><div class="step-text">Select your tab, choose <strong style="color:var(--navy)">Comma-separated values (.csv)</strong>, click Publish</div></div>
+      <div class="setup-step"><div class="step-num">3</div><div class="step-text">Copy the URL and paste below</div></div>
+      <div class="url-input-wrap">
+        <input type="url" class="url-input" id="sheet-url-input" placeholder="https://docs.google.com/spreadsheets/d/…/pub?output=csv"/>
+        <button class="btn-primary" onclick="connectSheet()">Connect</button>
+      </div>
+      <button class="btn-secondary" onclick="loadDemo()">Load demo data instead</button>
+    </div>
+    <div class="setup-card">
+      <div class="setup-title">Sheet Format</div>
+      <div class="setup-desc">Row 1 must have these column headers:</div>
+      <table class="schema-table">
+        <thead><tr><th>Column</th><th>Description</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>phase</td><td>Phase number</td><td>3</td></tr>
+          <tr><td>phase_name</td><td>Phase label</td><td>First Pro Meet</td></tr>
+          <tr><td>date</td><td>Date or range</td><td>July 4</td></tr>
+          <tr><td>title</td><td>Event name</td><td>Prefontaine Classic</td></tr>
+          <tr><td>description</td><td>Notes</td><td>First pro appearance.</td></tr>
+          <tr><td>type</td><td>compete/training/flight/championship/milestone</td><td>compete</td></tr>
+          <tr><td>location</td><td>City, Country</td><td>Eugene, OR</td></tr>
+          <tr><td>flight</td><td>Flight details / route</td><td>July 5 CDG AF 1245</td></tr>
+          <tr><td>flight_number</td><td>Flight number</td><td>AF 1245</td></tr>
+          <tr><td>seat</td><td>Seat assignment</td><td>14A</td></tr>
+          <tr><td>departs</td><td>Departure time</td><td>08:40 AM</td></tr>
+          <tr><td>arrives</td><td>Arrival time</td><td>10:15 AM</td></tr>
+          <tr><td>hotel</td><td>Hotel name</td><td>Hotel Mercure Rouen</td></tr>
+          <tr><td>hotel_address</td><td>Hotel address</td><td>12 Rue Croix de Fer, Rouen</td></tr>
+          <tr><td>checkin_time</td><td>Check-in time/date</td><td>July 5 · 3:00 PM</td></tr>
+          <tr><td>checkout</td><td>Check-out time/date</td><td>July 8 · 11:00 AM</td></tr>
+          <tr><td>confirmation</td><td>Booking ref</td><td>ABC123</td></tr>
+          <tr><td>notes</td><td>Extra info</td><td>Call coach before event</td></tr>
+        </tbody>
+      </table>
+      <a href="#" onclick="copyTemplate();return false;" style="display:block;margin-top:12px;font-family:'Barlow Condensed';font-size:12px;font-weight:700;color:var(--navy);letter-spacing:0.5px;text-transform:uppercase;text-decoration:none;">📋 Copy template headers</a>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-screen="timeline" onclick="switchScreen('timeline')">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <rect x="3" y="11" width="4" height="8" rx="1.5" fill="currentColor"/>
+        <rect x="9" y="7" width="4" height="12" rx="1.5" fill="currentColor"/>
+        <rect x="15" y="3" width="4" height="16" rx="1.5" fill="currentColor"/>
+      </svg>
+      <span class="nav-label">Season</span>
+    </button>
+    <button class="nav-btn" data-screen="calendar" onclick="switchScreen('calendar')">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <rect x="2" y="5" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.4" fill="none"/>
+        <path d="M2 9h18" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="7" y="2" width="2" height="5" rx="1" fill="currentColor"/>
+        <rect x="13" y="2" width="2" height="5" rx="1" fill="currentColor"/>
+      </svg>
+      <span class="nav-label">Calendar</span>
+    </button>
+    <button class="nav-btn" data-screen="settings" onclick="switchScreen('settings')">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <circle cx="11" cy="11" r="3" stroke="currentColor" stroke-width="1.4" fill="none"/>
+        <path d="M11 2v2M11 18v2M2 11h2M18 11h2M4.22 4.22l1.42 1.42M16.36 16.36l1.42 1.42M4.22 17.78l1.42-1.42M16.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-label">Settings</span>
+    </button>
+  </nav>
+</div>
+
+<div class="sheet-overlay" id="sheet-overlay" onclick="closeSheet()"></div>
+<div class="sheet" id="detail-sheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-content" id="sheet-inner"></div>
+</div>
+
+<script>
+const CONFIG = {
+  athleteName: "Ja'Kobe Tharp",
+  athleteInitials: "JT",
+  seasonTitle: "2026 Season",
+  seasonEyebrow: "Pro Season Debut",
+  progressPercent: 28,
+  sheetUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTlrCIUDxfJS__AdTHVVmry5140y5oW2AmkOy_qLWxC2lgZ_zkvUhB2RXZ8ZpoPZg/pub?gid=1646407376&single=true&output=csv"
+};
+
+const DEMO_DATA = [
+  {phase:"1",phase_name:"Compete",date:"June 10–13",title:"NCAAs",description:"The final collegiate statement. All eyes already on you.",type:"compete",location:"Eugene, OR",flight:"",hotel:"",confirmation:"",notes:""},
+  {phase:"1",phase_name:"Compete",date:"Post-NCAAs",title:"Sign Pro Contract",description:"Your team will walk you through every step.",type:"milestone",location:"",flight:"",hotel:"",confirmation:"",notes:""},
+  {phase:"2",phase_name:"Training Block 1",date:"June 14 – July 3",title:"Prep for Pro Debut",description:"Focused training block before your first professional appearance.",type:"training",location:"",flight:"",hotel:"",confirmation:"",notes:""},
+  {phase:"3",phase_name:"First Pro Meet",date:"July 4",title:"Prefontaine Classic",description:"First professional appearance. The biggest stage outside championships.",type:"compete",location:"Eugene, OR",flight:"Departs July 2",hotel:"TBD",confirmation:"",notes:""},
+  {phase:"4",phase_name:"Warm-Up Meets",date:"July 7",title:"Sotteville",description:"Familiar ground — places where the group is known and respected.",type:"compete",location:"Rouen, France",flight:"July 5 CDG",hotel:"TBD",confirmation:"",notes:""},
+  {phase:"4",phase_name:"Warm-Up Meets",date:"July 16",title:"Lucerne",description:"Build rhythm and sharpen against international competition.",type:"compete",location:"Lucerne, Switzerland",flight:"",hotel:"",confirmation:"",notes:""},
+  {phase:"5",phase_name:"Diamond League",date:"July 18",title:"London",description:"Premier circuit. International profile, prize money, racing the best.",type:"compete",location:"London, UK",flight:"July 17 LHR",hotel:"TBD",confirmation:"",notes:""},
+  {phase:"6",phase_name:"Training Block 2",date:"July 19 – Aug 22",title:"Come Back to Start School",description:"Classes begin August 17. Recharge and stay on track academically.",type:"training",location:"",flight:"",hotel:"",confirmation:"",notes:""},
+  {phase:"7",phase_name:"Diamond Leagues",date:"Aug 23",title:"Silesia",description:"Back on the circuit. Sharper and stronger after the break.",type:"compete",location:"Silesia, Poland",flight:"",hotel:"",confirmation:"",notes:""},
+  {phase:"7",phase_name:"Diamond Leagues",date:"Sept 4",title:"Brussels",description:"Final Diamond League stop before the Ultimate Championships.",type:"compete",location:"Brussels, Belgium",flight:"",hotel:"",confirmation:"",notes:""},
+  {phase:"8",phase_name:"Championship",date:"Sept 11–13",title:"Ultimate Championships",description:"The culmination. Everything in the season builds to this moment.",type:"championship",location:"TBD",flight:"TBD",hotel:"TBD",confirmation:"",notes:""}
+];
+
+let allEvents=[], activeFilter="all";
+let currentSheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTlrCIUDxfJS__AdTHVVmry5140y5oW2AmkOy_qLWxC2lgZ_zkvUhB2RXZ8ZpoPZg/pub?gid=1646407376&single=true&output=csv";
+let deferredInstall = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("athlete-name-display").textContent = CONFIG.athleteName;
+  document.getElementById("athlete-avatar").textContent = CONFIG.athleteInitials;
+  document.getElementById("season-title").textContent = CONFIG.seasonTitle;
+  document.getElementById("season-eyebrow").textContent = CONFIG.seasonEyebrow;
+  document.getElementById("progress-fill").style.width = CONFIG.progressPercent + "%";
+  document.getElementById("settings-athlete-name").textContent = CONFIG.athleteName;
+
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active"); activeFilter = t.dataset.filter; renderTimeline();
+  }));
+
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); deferredInstall = e;
+    if (!localStorage.getItem("ap_install_dismissed"))
+      document.getElementById("install-banner").style.display = "flex";
+  });
+  document.getElementById("install-btn")?.addEventListener("click", async () => {
+    if (deferredInstall) { deferredInstall.prompt(); const {outcome} = await deferredInstall.userChoice; if (outcome==="accepted") document.getElementById("install-banner").style.display="none"; }
+  });
+  document.getElementById("close-install")?.addEventListener("click", () => {
+    document.getElementById("install-banner").style.display = "none";
+    localStorage.setItem("ap_install_dismissed","1");
+  });
+
+  fetchSheet("https://docs.google.com/spreadsheets/d/e/2PACX-1vTlrCIUDxfJS__AdTHVVmry5140y5oW2AmkOy_qLWxC2lgZ_zkvUhB2RXZ8ZpoPZg/pub?gid=1646407376&single=true&output=csv");
+});
+
+function switchScreen(name) {
+  ["timeline-screen","calendar-screen","settings-screen","setup-screen"].forEach(s => {
+    const el = document.getElementById(s); if (el) el.style.display = "none";
+  });
+  document.getElementById("main-header").style.display = (name==="timeline"||name==="calendar") ? "" : "none";
+  const t = document.getElementById(name+"-screen");
+  if (t) t.style.display = name==="timeline" ? "flex" : "block";
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.screen===name));
+  if (name==="calendar") renderCalendar();
+  if (name==="settings") document.getElementById("settings-sheet-url").textContent = currentSheetUrl ? currentSheetUrl.substring(0,40)+"…" : "Not connected";
+}
+
+function showSetup() {
+  ["timeline-screen","calendar-screen","settings-screen"].forEach(s => { const el=document.getElementById(s); if(el) el.style.display="none"; });
+  document.getElementById("main-header").style.display = "none";
+  document.getElementById("setup-screen").style.display = "block";
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (currentSheetUrl) document.getElementById("sheet-url-input").value = currentSheetUrl;
+}
+
+async function fetchSheet(url) {
+  showLoading(true); hideError();
+  try {
+    // Try multiple CORS proxies in order
+    const proxies = [
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
+      "https://corsproxy.io/?" + encodeURIComponent(url),
+      url
+    ];
+    let res, lastErr;
+    for (const proxyUrl of proxies) {
+      try {
+        res = await fetch(proxyUrl);
+        if (res.ok) break;
+      } catch(e) { lastErr = e; res = null; }
+    }
+    if (!res || !res.ok) throw new Error(lastErr ? lastErr.message : "HTTP " + (res ? res.status : "unknown"));
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const text = await res.text();
+    const parsed = parseCSV(text);
+    if (!parsed.length) throw new Error("Sheet appears empty.");
+    allEvents = parsed; currentSheetUrl = url;
+    localStorage.setItem("ap_sheet_url", url);
+    document.getElementById("settings-last-refresh").textContent = new Date().toLocaleTimeString();
+    showLoading(false); switchScreen("timeline"); renderTimeline();
+  } catch(err) { showLoading(false); showError("Could not load sheet: " + err.message); showSetup(); }
+}
+
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/);
+  if (lines.length < 2) return [];
+
+  // Find header row — first row containing 'phase' or 'date' or 'title'
+  let headerRowIdx = 0;
+  for (let i = 0; i < Math.min(lines.length, 6); i++) {
+    const lower = lines[i].toLowerCase();
+    if (lower.includes('phase') && (lower.includes('date') || lower.includes('title') || lower.includes('meet'))) {
+      headerRowIdx = i;
+      break;
+    }
+  }
+
+  // Map any column name variation to standard app field names
+  const colMap = {
+    "phase #": "phase",
+    "phase#": "phase",
+    "phase": "phase",
+    "phase name": "phase_name",
+    "phase_name": "phase_name",
+    "meet name": "title",
+    "meet nane": "title",
+    "event / activity": "title",
+    "event/activity": "title",
+    "title": "title",
+    "description": "description",
+    "type": "type",
+    "location": "location",
+    "inbound travel": "flight",
+    "inbound_travel": "flight",
+    "outbound travel": "outbound",
+    "outbound_travel": "outbound",
+    "hotel": "hotel",
+    "hotel address": "hotel_address",
+    "hotel_address": "hotel_address",
+    "result event": "result_event",
+    "result_event": "result_event",
+    "result": "result_event",
+    "time / mark": "result_time",
+    "pb? (yes/no)": "pb",
+    "pb": "pb",
+    "place": "result_place",
+    "round": "result_round",
+    "notes": "notes",
+  };
+
+  const rawHeaders = parseCSVLine(lines[headerRowIdx]).map(h => h.trim().toLowerCase());
+  const headers = rawHeaders.map(h => colMap[h] !== undefined ? colMap[h] : h.replace(/ /g,"_"));
+
+  return lines.slice(headerRowIdx + 1).filter(l => l.trim()).map(line => {
+    const vals = parseCSVLine(line), obj = {};
+    headers.forEach((h, i) => { obj[h] = (vals[i]||"").trim(); });
+
+    // Skip hint/banner rows
+    if (!obj.title && !obj.phase_name) return null;
+    if ((obj.phase||"").toLowerCase().includes('type:')) return null;
+
+    // Infer type from phase_name if blank
+    if (!obj.type || obj.type === "") {
+      const pn = (obj.phase_name||"").toLowerCase();
+      if (pn.includes("championship") || pn.includes("champs")) obj.type = "championship";
+      else if (pn.includes("training") || pn.includes("block")) obj.type = "training";
+      else if (pn.includes("milestone")) obj.type = "milestone";
+      else if (pn.includes("flight") || pn.includes("travel")) obj.type = "flight";
+      else obj.type = "compete";
+    }
+    if (obj.type === "competition") obj.type = "compete";
+    return obj;
+  }).filter(r => r && r.title);
+}
+
+function parseCSVLine(line) {
+  const result=[]; let cur="", inQ=false;
+  for (let i=0; i<line.length; i++) {
+    const ch=line[i];
+    if (ch==='"') { if(inQ&&line[i+1]==='"'){cur+='"';i++;} else inQ=!inQ; }
+    else if (ch===','&&!inQ) { result.push(cur); cur=""; }
+    else cur+=ch;
+  }
+  result.push(cur); return result;
+}
+
+async function refreshData() { if (currentSheetUrl) await fetchSheet(currentSheetUrl); }
+function connectSheet() { const url=document.getElementById("sheet-url-input").value.trim(); if(url) fetchSheet(url); }
+function loadDemo() { allEvents=DEMO_DATA; localStorage.removeItem("ap_sheet_url"); document.getElementById("settings-last-refresh").textContent="Demo data"; switchScreen("timeline"); renderTimeline(); }
+function copyTemplate() { const h="phase,phase_name,date,title,description,type,location,flight,hotel,confirmation,notes"; navigator.clipboard?.writeText(h).then(()=>alert("Headers copied!")).catch(()=>alert("Headers: "+h)); }
+
+function renderTimeline() {
+  const container = document.getElementById("timeline-content");
+  const filtered = activeFilter==="all" ? allEvents : allEvents.filter(e => e.type===activeFilter);
+  if (!filtered.length) { container.innerHTML=`<div class="empty-wrap"><div class="empty-title">No events</div><div class="empty-sub">No ${activeFilter} events found</div></div>`; return; }
+  const phases = {};
+  filtered.forEach(e => { const k=(e.phase||"?")+"||"+(e.phase_name||""); if(!phases[k]) phases[k]=[]; phases[k].push(e); });
+  let html = "";
+  Object.entries(phases).forEach(([key, events]) => {
+    const [num, name] = key.split("||");
+    html += `<div class="phase-block"><div class="phase-header"><div class="phase-num">${escH(num)}</div><span class="phase-name">${escH(name)}</span><div class="phase-divider"></div></div>`;
+    events.forEach(e => {
+      const idx = allEvents.indexOf(e);
+      if (e.type==="milestone") {
+        html += `<div class="milestone-card" onclick="openDetail(${idx})"><div class="event-date">${escH(e.date)}</div><div class="event-title" style="color:var(--gold-mid)">${escH(e.title)}</div>${e.description?`<div class="event-desc">${escH(e.description)}</div>`:""}</div>`;
+      } else {
+        html += `<div class="event-card type-${e.type||'compete'}" onclick="openDetail(${idx})"><div class="event-top"><div><div class="event-date">${escH(e.date)}</div><div class="event-title">${escH(e.title)}</div></div><div class="event-badge badge-${e.type||'compete'}">${typeLabel(e.type)}</div></div>${e.description?`<div class="event-desc">${escH(e.description)}</div>`:""}${buildPills(e)}</div>`;
+      }
+    });
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+}
+
+function buildPills(e) {
+  const p=[];
+  if(e.location) p.push(`<div class="detail-pill">📍 ${escH(e.location)}</div>`);
+  if(e.flight)   p.push(`<div class="detail-pill">✈️ ${escH(e.flight)}</div>`);
+  if(e.hotel)    p.push(`<div class="detail-pill">🏨 ${escH(e.hotel)}</div>`);
+  return p.length ? `<div class="detail-row">${p.join("")}</div>` : "";
+}
+
+function typeLabel(t) { return {compete:"Compete",training:"Training",championship:"🏆 Final",flight:"Travel",milestone:"Milestone"}[t]||t||"Event"; }
+
+function renderCalendar() {
+  const container = document.getElementById("calendar-screen");
+  if (!allEvents.length) { container.innerHTML=`<div class="empty-wrap"><div class="empty-title">No data</div><div class="empty-sub">Connect a sheet first</div></div>`; return; }
+  const months={};
+  allEvents.forEach((e,idx)=>{ const m=guessMonth(e.date)||"Season"; if(!months[m]) months[m]=[]; months[m].push({e,idx}); });
+  let html=`<div style="padding:20px 0 0">`;
+  Object.entries(months).forEach(([month,items])=>{
+    html+=`<div class="month-block"><div class="month-label">${escH(month)}</div>`;
+    items.forEach(({e,idx})=>{ html+=`<div class="cal-event" onclick="openDetail(${idx})"><div class="cal-dot ${e.type||'compete'}"></div><div class="cal-date-col">${shortDate(e.date)}</div><div><div class="cal-event-title">${escH(e.title)}</div>${e.location?`<div class="cal-event-sub">${escH(e.location)}</div>`:""}</div></div>`; });
+    html+=`</div>`;
+  });
+  container.innerHTML=html+`</div>`;
+}
+
+function guessMonth(d) {
+  if(!d) return null;
+  const M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const A=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  for(let i=0;i<M.length;i++) { if(d.toLowerCase().includes(M[i].toLowerCase())||d.toLowerCase().includes(A[i].toLowerCase())) return M[i]; }
+  return null;
+}
+function shortDate(d) { if(!d)return""; const m=d.match(/\d+/); return m?m[0]:d.substring(0,6); }
+
+function openDetail(idx) {
+  const e=allEvents[idx]; if(!e) return;
+
+  let html = `<div class="sheet-eyebrow">${escH((e.type||"event").toUpperCase())}</div>`;
+  html += `<div class="sheet-title">${escH(e.title)}</div>`;
+  if(e.description) html += `<div class="sheet-desc">${escH(e.description)}</div>`;
+
+  // ── Details section ──
+  const detailFields = [{label:"Date",val:e.date},{label:"Phase",val:e.phase_name},{label:"Location",val:e.location}].filter(x=>x.val);
+  if(detailFields.length){
+    html += `<div class="sheet-section"><div class="sheet-section-label">Details</div>`;
+    detailFields.forEach(x=>{ html += `<div class="sheet-info-row"><div class="sheet-info-label">${x.label}</div><div class="sheet-info-value">${escH(x.val)}</div></div>`; });
+    html += `</div>`;
+  }
+
+  // ── Flight card ──
+  const hasFlight = e.flight || e.flight_number || e.seat || e.departs || e.arrives;
+  if(hasFlight){
+    const flightNum = e.flight_number || extractFlightNum(e.flight) || "";
+    const route     = extractRoute(e.flight) || (e.location ? "→ " + e.location : "");
+    const departs   = e.departs || extractTime(e.flight, "depart") || "";
+    const arrives   = e.arrives || extractTime(e.flight, "arrive") || "";
+    const seat      = e.seat || "";
+    const rawFlight = (!flightNum && !route && !departs && !seat) ? e.flight : "";
+
+    html += `<div class="sheet-section"><div class="sheet-section-label">Flight</div>
+    <div class="travel-card">
+      <div class="travel-card-header">
+        <span class="travel-card-type">Flight Details</span>
+        ${flightNum ? `<span class="travel-badge travel-badge-flight">${escH(flightNum)}</span>` : ""}
+      </div>
+      ${route ? `<div class="travel-main">${escH(route)}</div>` : ""}
+      ${rawFlight ? `<div class="travel-main" style="font-size:13px;text-transform:none;font-weight:600">${escH(rawFlight)}</div>` : ""}
+      ${(departs||arrives||seat) ? `<div class="travel-detail-grid">
+        ${departs ? `<div class="travel-detail-cell"><div class="travel-detail-cell-label">Departs</div><div class="travel-detail-cell-val accent">${escH(departs)}</div></div>` : ""}
+        ${arrives ? `<div class="travel-detail-cell"><div class="travel-detail-cell-label">Arrives</div><div class="travel-detail-cell-val">${escH(arrives)}</div></div>` : ""}
+        ${seat ? `<div class="travel-detail-cell"><div class="travel-detail-cell-label">Seat</div><div class="travel-detail-cell-val accent">${escH(seat)}</div></div>` : ""}
+      </div>` : ""}
+    </div></div>`;
+  }
+
+  // ── Hotel card ──
+  const hasHotel = e.hotel || e.hotel_address || e.checkin || e.checkout || e.checkin_time;
+  if(hasHotel && e.hotel !== "TBD"){
+    const checkin  = e.checkin_time || e.checkin || "";
+    const checkout = e.checkout || "";
+    const address  = e.hotel_address || "";
+
+    html += `<div class="sheet-section"><div class="sheet-section-label">Hotel</div>
+    <div class="travel-card">
+      <div class="travel-card-header">
+        <span class="travel-card-type">Accommodation</span>
+        <span class="travel-badge travel-badge-hotel">Hotel</span>
+      </div>
+      <div class="travel-main">${escH(e.hotel||"")}</div>
+      ${address ? `<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">${escH(address)}</div>` : ""}
+      ${(checkin||checkout) ? `<div class="travel-detail-grid">
+        ${checkin  ? `<div class="travel-detail-cell"><div class="travel-detail-cell-label">Check-in</div><div class="travel-detail-cell-val accent">${escH(checkin)}</div></div>` : ""}
+        ${checkout ? `<div class="travel-detail-cell"><div class="travel-detail-cell-label">Check-out</div><div class="travel-detail-cell-val">${escH(checkout)}</div></div>` : ""}
+      </div>` : ""}
+      ${e.confirmation ? `<div class="travel-confirm"><span class="travel-confirm-label">Confirmation</span> ${escH(e.confirmation)}</div>` : ""}
+    </div></div>`;
+  } else if(e.hotel === "TBD"){
+    html += `<div class="sheet-section"><div class="sheet-section-label">Hotel</div><div class="sheet-info-row"><div class="sheet-info-label">Status</div><div class="sheet-info-value" style="color:var(--text-muted)">To be confirmed</div></div></div>`;
+  }
+
+  // ── Coach notes ──
+  if(e.notes){
+    html += `<div class="sheet-section">
+      <div class="coach-note">
+        <div class="coach-note-label">Coach Notes</div>
+        ${escH(e.notes)}
+      </div>
+    </div>`;
+  }
+
+  document.getElementById("sheet-inner").innerHTML=html;
+  document.getElementById("sheet-overlay").classList.add("open");
+  document.getElementById("detail-sheet").classList.add("open");
+}
+
+function extractFlightNum(str) {
+  if(!str) return "";
+  const m = str.match(/\b([A-Z]{2}\s?\d{3,4})\b/);
+  return m ? m[1] : "";
+}
+
+function extractRoute(str) {
+  if(!str) return "";
+  const m = str.match(/\b([A-Z]{3})\s*[→\-–]\s*([A-Z]{3})\b/);
+  if(m) return m[1] + " → " + m[2];
+  const airports = str.match(/\b([A-Z]{3})\b/g);
+  if(airports && airports.length >= 2) return airports[0] + " → " + airports[1];
+  return "";
+}
+
+function extractTime(str, type) {
+  if(!str) return "";
+  return "";
+}
+
+function closeSheet() { document.getElementById("sheet-overlay").classList.remove("open"); document.getElementById("detail-sheet").classList.remove("open"); }
+
+let tY=0;
+document.getElementById("detail-sheet").addEventListener("touchstart",e=>{tY=e.touches[0].clientY;},{passive:true});
+document.getElementById("detail-sheet").addEventListener("touchmove",e=>{if(e.touches[0].clientY-tY>60)closeSheet();},{passive:true});
+
+function showLoading(s) { const el=document.getElementById("loading-state"); if(el) el.style.display=s?"flex":"none"; }
+function showError(m) { const el=document.getElementById("error-banner"); el.textContent=m; el.style.display="block"; setTimeout(()=>el.style.display="none",8000); }
+function hideError() { document.getElementById("error-banner").style.display="none"; }
+function escH(s) { if(!s)return""; return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+if("serviceWorker"in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
+</script>
+</body>
+</html>
